@@ -3,6 +3,12 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
+# B站登录态（video-reader 的 bili-mcp，勿入库）
+video-reader/scripts/bili-mcp/cookie.json
+# video-reader 的 bili-mcp 依赖：16 MB pnpm 布局（数百个 junction，git 会展开成 1.4 万文件）；
+# 本地保留必需，换机器用 scripts\bili-mcp\pnpm-lock.yaml 还原，不入库。
+video-reader/scripts/bili-mcp/node_modules/
+
 # 临时产物与测试残留
 *.log
 _tmp*

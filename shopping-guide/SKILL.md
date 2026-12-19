@@ -81,7 +81,7 @@ B 站解决「这类东西该怎么挑、哪些款被反复提到、哪些坑是
 
 - **多看几个**：同一品类至少 5–8 个视频再收口，只读 1–2 个容易被单个 UP 主的偏好带偏。
 - **筛广告的判据**：一口气推 10 款以上、评论区或简介挂购买链接、话术只剩形容词（「闭眼入」「不买后悔」「三天不吃饭都得入手」）、通篇没有实测过程——这类**只留方法论，不留型号**。实测类视频的典型特征是给条件、给数字、给对比（「站 10 分钟温差不到 2℃」「300–400 g/m²」）。
-- **通道**：口播与画面走 `bili-transcript`（口播用 `bili_summary` 或 `transcript.mjs`；简介/评论用 `client.mjs` 调 `bilibili_video_info` / `bilibili_video_comments`），要核对页面时配合 `browser-skill`。
+- **通道**：口播与画面走 `video-reader`（画面用 `video_storyboard` 等 `video_*` 工具；口播用 `scripts\video.mjs`；B站简介/评论用 `scripts\bili-mcp\client.mjs` 调 `bilibili_video_info` / `bilibili_video_comments`），要核对页面时配合 `browser-skill`。
 - **单件商品给 2–3 个推荐**（2026-11-25 用户要求），不要只报一个型号就收口。
 
 ### 样本与来源
@@ -122,6 +122,7 @@ B 站解决「这类东西该怎么挑、哪些款被反复提到、哪些坑是
 - **不要开未登录窗口**——没有正常 cookie、没有登录态，反而更容易被拦。
 - **触发风控立刻停手**：验证页 / PC 频控页 / 搜索页静默降级都算；停 30–60 秒起步，频控页隔十几分钟，连续重试只会越拦越紧。
 - **取图优先走搜索页结果卡**：一次搜索页能顶掉 2–4 个商品页的请求，是最省的取图方式。
+- **收尾只关自己开的**：`bsk_session stop` 关掉 Agent Window 与我开的标签页，再 `bsk daemon stop`；**绝不 `Stop-Process -Name chrome -Force`**——那是全局杀，会连带用户正在用的所有标签页（2026-11-25 实际发生，用户原话「你关你自己开的就行了，别把我的页面关了啊」）。收尾后看 Chrome 进程数只用于确认自己没动到。
 - 验证页 URL、DOM 选择器、取图细节、会话回收报错、具体机型案例，见 `references/jd-pages.md`——这些是实现细节，不占正文的判据位。
 
 ## 停止条件
@@ -176,8 +177,8 @@ B 站解决「这类东西该怎么挑、哪些款被反复提到、哪些坑是
 
 | 需求 | 工具 |
 |---|---|
-| B站视频（口播或画面） | `bili-transcript` 技能（口播走 `scripts\transcript.mjs <BV/URL>`，画面走 `bili_vision`） |
-| B站评论与简介 | `bili-transcript` 的「简介 + 评论区」一节（`bilibili_video_info` / `bilibili_video_comments`） |
+| 视频（口播或画面，本地/链接/B站） | `video-reader` 技能（口播走 `scripts\video.mjs <本地文件/BV/URL>`，画面走 `video_probe` → `video_storyboard`） |
+| B站评论与简介 | `video-reader` 的「B 站简介 + 评论区」一节（`scripts\bili-mcp\client.mjs` 调 `bilibili_video_info` / `bilibili_video_comments`） |
 | 实时价格 / 登录态页面 | `browser-skill`（`bsk` 不在 PATH，路径与 daemon 用法见该技能；页间隔与风控见本文件「平台操作与风控」） |
 | 历史价 / 口碑 | 什么值得买、ZOL 点评、NGA |
 | 让用户拍板 | `ask_user_question` |

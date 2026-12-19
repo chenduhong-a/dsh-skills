@@ -6,7 +6,7 @@
 
 | 技能 | 归属 | 说明 |
 |---|---|---|
-| bili-transcript | **ZQY** | B站视频字幕与评论 |
+| video-reader | **ZQY** | 看任意视频（本地文件/链接/B站）：分镜画面、口播转写、B站简介评论（2026-12-19 由 bili-transcript 重写改名） |
 | browser-skill | 插件自带 | 由 `browser-skill-dsh-plugin` 提供，升级会覆盖 |
 | doc-parsing | **ZQY** | 文档解析复合技能：PDF 与扫描件篇 + Office 篇（2026-11-21 拆成 references 两篇） |
 | dsh | **ZQY** | DSH 桌面版四合一手册 |

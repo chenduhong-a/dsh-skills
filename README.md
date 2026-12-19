@@ -30,13 +30,13 @@ Copy-Item "$env:TEMP\dsh-skills\*" "$env:USERPROFILE\.agents\skills\" -Recurse -
 
 **2. `author` 字段是归属标记，不影响使用。** 里面写着 `ZQY-LD` 或 `ZQY · LB-...`，表示这个技能是本机哪条线写的。想改就改，`SKILL.md` 只认 `name` 与 `description`。
 
-**3. 有些技能依赖本机工具。** `kb-ops` 依赖 `kb.sqlite` 与本机的 `kb.py`，`bili-transcript` 依赖 B 站 MCP 与本地 ASR 环境，`dsh` 依赖本机的 DSH 安装与 profile。这些换了机器要自己补环境，照着技能里的「注意」节做。
+**3. 有些技能依赖本机工具。** `kb-ops` 依赖 `kb.sqlite` 与本机的 `kb.py`，`video-reader` 依赖 dsh-video-storyboard 插件、本地 ASR 环境与 ffmpeg/yt-dlp（bili-mcp 已随技能自带），`dsh` 依赖本机的 DSH 安装与 profile。这些换了机器要自己补环境，照着技能里的「注意」节做。
 
 ## 这 12 个技能分别干什么
 
 | 技能 | 什么时候用 |
 |---|---|
-| `bili-transcript` | 给 B 站链接要口播全文、画面、评论；字幕优先，没字幕走本地 ASR |
+| `video-reader` | 看任意视频：本地文件 / 链接 / B站；分镜画面、口播转写、B站评论；字幕优先，没字幕走本地 ASR |
 | `doc-parsing` | 读 PDF / 扫描件 / docx / pptx / xlsx：取文本、公式、表格、图片 |
 | `dsh` | DSH 装升修卸、写插件、现场取证、十二项自检 |
 | `html-card` | 做视觉卡片、图表、装帧页面；先判走哪个渲染器 |

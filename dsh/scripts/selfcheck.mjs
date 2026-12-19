@@ -286,7 +286,7 @@ function plugDirs() {
 
 // ── 05 B站 MCP ──────────────────────────────────────────────────────
 async function biliMcpSmoke() {
-  const base = 'C:\\deepseek\\tools\\bili-mcp';
+  const base = 'C:\\Users\\ZQY\\.agents\\skills\\video-reader\\scripts\\bili-mcp';
   let entry;
   try {
     const require = createRequire(path.join(base, 'package.json'));
@@ -332,7 +332,7 @@ async function biliMcpSmoke() {
 }
 
 async function bili() {
-  const dir = 'C:\\deepseek\\tools\\bili-mcp';
+  const dir = 'C:\\Users\\ZQY\\.agents\\skills\\video-reader\\scripts\\bili-mcp';
   const cookie = path.join(dir, 'cookie.json');
   const m = mtime(cookie);
   const smoke = await biliMcpSmoke();
