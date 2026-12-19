@@ -126,23 +126,31 @@ def main():
     if not video.exists():
         print(f"[asr] 视频不存在: {video}", file=sys.stderr)
         sys.exit(2)
-    wav = video.with_suffix(".16k.wav")
+    # 中间 wav 放 --out 旁边（video.mjs 把它放在数据目录 tmp\ 下，成功后由 cleanTmp 清掉），
+    # 不写进输入文件所在目录；本脚本结束时也会删掉它。
+    wav = Path(args.out).with_suffix(".16k.wav")
     if not extract_audio(video, wav):
         sys.exit(2)
     try:
-        segs = transcribe(wav, args.model, args.lang, device=device)
-    except Exception as e:
-        msg = str(e)
-        # bili-vision-venv 里没有 NVIDIA 的 cublas/cudnn（原来那套 2 GB 的 nvidia 包在
-        # dsh-video-understand 的 venv 里，2026-11-24 随插件卸载）。ctranslate2 仍会
-        # 报告 cuda 可用，于是自动选 cuda 后在这里炸——回退 CPU 即可，base/CPU 转写速度可用。
-        if device != "cpu" and ("cublas64" in msg or "cudnn" in msg.lower()):
-            print(f"[asr] GPU 库缺失（{msg}），回退 CPU", file=sys.stderr)
-            device = "cpu"
-            segs = transcribe(wav, args.model, args.lang, device="cpu")
-        else:
-            print(f"[asr] 转录失败（可能是模型下载受限）: {e}", file=sys.stderr)
-            sys.exit(2)
+        try:
+            segs = transcribe(wav, args.model, args.lang, device=device)
+        except Exception as e:
+            msg = str(e)
+            # bili-vision-venv 里没有 NVIDIA 的 cublas/cudnn（原来那套 2 GB 的 nvidia 包在
+            # dsh-video-understand 的 venv 里，2026-11-24 随插件卸载）。ctranslate2 仍会
+            # 报告 cuda 可用，于是自动选 cuda 后在这里炸——回退 CPU 即可，base/CPU 转写速度可用。
+            if device != "cpu" and ("cublas64" in msg or "cudnn" in msg.lower()):
+                print(f"[asr] GPU 库缺失（{msg}），回退 CPU", file=sys.stderr)
+                device = "cpu"
+                segs = transcribe(wav, args.model, args.lang, device="cpu")
+            else:
+                print(f"[asr] 转录失败（可能是模型下载受限）: {e}", file=sys.stderr)
+                sys.exit(2)
+    finally:
+        try:
+            wav.unlink()
+        except OSError:
+            pass
     with open(args.out, "w", encoding="utf-8") as f:
         for s in segs:
             f.write(json.dumps(s, ensure_ascii=False) + "\n")

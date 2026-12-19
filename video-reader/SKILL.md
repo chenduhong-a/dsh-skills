@@ -82,7 +82,7 @@ $env:BILIBILI_COOKIE_FILE = "$mcp\cookie.json"
 - 输入自动识别：本地文件 → `local`；BV 号 / B 站视频 URL / b23.tv 短链（自动展开）/ av 号（API 换 BV）→ `bili`；其他 http(s) → `url`；`/opus/<id>` → `opus`。
 - 选项：`--force-asr`（跳过字幕轨直接 ASR；**仍先读缓存**，要强制重转先删对应 cache 文件）、`--force-cpu`、`--model <name>`（默认 `base`）、`--lang <code>`（默认 `zh`）、`--help`。
 - 输出 JSON：`kind`（bili/local/url/opus）、`key`（BV 号 / opus id / `local-<hash>` / `url-<hash>`）、`bvid`（仅 B 站）、`input`、`source`、`seconds`（**本次耗时，不是视频时长**——判断完整性看 `lines` 与缓存 txt 最后一条时间戳）、`lines`、`cache`、`head`。`source` 取值：`cache`、`B站字幕`、`yt-dlp 字幕`、`ASR base`、`ASR base (forced)`。
-- 全文落 `<数据目录>\cache\<key>.txt`，格式 `[mm:ss] 文本`。数据目录默认 `cwd\.video-reader`，可用 `VIDEO_READER_DATA` 覆盖（旧名 `BILI_READER_DATA` 仍认）；旧的 `cwd\.bili-transcript\cache\<BV>.txt` 会被自动读入并复制到新目录。
+- 全文落 `<数据目录>\cache\<key>.txt`，格式 `[mm:ss] 文本`。数据目录默认 `cwd\.video-reader`，可用 `VIDEO_READER_DATA` 覆盖（旧名 `BILI_READER_DATA` 仍认）；旧的 `cwd\.bili-transcript\cache\<BV>.txt` 会被自动读入并复制到新目录。**运行会写数据目录**（`cache\` 保留、`tmp\` 成功即清），不会往输入文件所在目录写中间文件。
 - opus 输出 JSON：`kind / id / title / author / paragraphs / chars / pics / source / out / seconds / head`；正文落 `<数据目录>\opus\<id>.txt`，图片只统计数量不下载。
 - 本地文件不做字幕探测：直接 `asr.py`（faster-whisper）。非 B 站链接先试 yt-dlp 字幕轨（`--write-subs --write-auto-subs`，语言列表可用 `VIDEO_SUB_LANGS` 改），没有字幕才下载 360p + ASR。
 - `video.mjs` 的 ASR 是独立 faster-whisper 通道（`scripts\asr.py`），与 `video_*` 工具用的宿主 SenseVoice 无关；两者模型不同，转写有出入是正常的。

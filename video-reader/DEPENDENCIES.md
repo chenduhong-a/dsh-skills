@@ -10,7 +10,7 @@
 | `scripts\asr.py` | faster-whisper 转写；先把音频解成 numpy 再喂模型（绕开 `av.open(metadata_errors=...)` 兼容错误）；GPU 库缺失自动回 CPU |
 | `scripts\bili-mcp\client.mjs` | 调 bilibili-mcp-server 任意工具：`node client.mjs <tool> '<json>'`；`list` 列工具；默认用同目录 `cookie.json` |
 | `scripts\bili-mcp\login-flow.mjs` | 扫码登录：生成 `cwd\bili-login-qr.png` 并轮询；需要 `qrcode`（在 bili-mcp\node_modules 里） |
-| `scripts\bili-mcp\node_modules\` | bilibili-mcp-server 1.2.0 + qrcode（pnpm 布局；2026-12-19 搬入时 junction 已重指向新路径） |
+| `scripts\bili-mcp\node_modules\` | bilibili-mcp-server 1.2.0 + qrcode（pnpm 布局；2026-12-19 搬入时 315 个 junction 已重指向新路径）。**本地必需，不入 git**；换机器在 `scripts\bili-mcp\` 里 `pnpm install`（package.json + pnpm-lock.yaml 已入库）还原 |
 | `scripts\bili-mcp\cookie.json` | B 站登录态（快照，勿外传） |
 
 `args.json`（旧测试遗留）未随迁，已删。备份目录 `C:\deepseek\插件\backups\skills-20261118\bili-transcript` 是旧快照，别改错。
