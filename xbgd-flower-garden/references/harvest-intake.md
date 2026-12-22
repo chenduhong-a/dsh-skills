@@ -62,6 +62,13 @@ Get-ChildItem "$KB\规划\我的花种-*.json" | Sort-Object Name | Select-Objec
 3. 检查 dry-run 输出（旧 rev→新 rev、每项旧数→新数、新总数）。无异议后去掉 `--dry-run`。脚本会：把旧 JSON 复制为 `...-rev{旧rev}.json`（已存在则不覆盖）、更新每项 `count`/`harvest{日期}Added`、写 `harvestYYYYMMDD` 字段（含 items/total/method/recording/newUnlocks/note）、revision+1、重生成同名 `.md`。失败/重复时：同一天同清单是 no-op；同一天清单不同会拒绝并退出——不要绕开，先查清是否已入过库或数错。
 4. 可另存当天 `KB/规划/今日收获-YYYY-MM-DD.json` 作为可读 spec；至少库存 JSON 的 `harvestYYYYMMDD` 已保存。把结果回显给用户时用「旧总数→新总数（revN→revN+1）」并逐项列新增。
 
+### 非杂交来源（星海旅行 / 星海探索 / 赠送 / 口述进账）分开记
+`update_inventory.py` 的默认写入是 `harvestYYYYMMDD`，只适合当天**杂交收获**且当天还没有 harvest 记录时。若用户说「星海旅行/探索弄了×个××花」或当天已有杂交收获（同一天第二笔来源），**不要塞进 harvest 字段覆盖**，也**不要漏记**：
+- 沿用同一原则：先备份 `我的花种-YYYY-MM-DD-revN.json`，按 `花卉索引` 校验品种/颜色/库存条目唯一，`count += N`、`revision += 1`、更新 `totals.plants`，在 JSON 单独加来源字段（例 `starSeaTravel20261222`，含 date/source/added[{species,speciesName,color,count,before,after}]/total/newUnlocks/note），`notes` 追加一行。
+- 重生成/更新对应 `.md`（头行 revision/总数/旧版、最新变动表、花株明细中的数量），不要把早先的今日杂交获明细覆盖掉。
+- 星海旅行得到的常用花色（如红冰凌花）通常图鉴已亮，**不新增解锁**；是否用于亲本/新床只在用户问规划时再算，别自动改花田。
+- 例（2026-12-22 15:56）：用户口述星海旅行红冰凌花×5；红冰凌花 13→18，总585→590，rev13→14；JSON 加 `starSeaTravel20261222`，与既有 `harvest20261222`（15株）分列。脚本实例 `KB/工具/update_inventory_1222_rev14.py`。同步网页时同样更新 build_data harvests、seedId 与 app 一次性迁移（见 local-web-sync）。
+
 ## 第三步：出「今日杂交收获」海报
 
 用今日库存中已入库的 `harvestYYYYMMDD` 自动生成：
@@ -84,5 +91,6 @@ Get-ChildItem "$KB\规划\我的花种-*.json" | Sort-Object Name | Select-Objec
 - [ ] 录屏模式已判定；绿框/格数/每格株数有依据；不确定已在回复中说明而非猜测。
 - [ ] 库存 JSON：`revision` 递增 1，`totals.plants == sum(plants.count)`，旧文件备份存在。
 - [ ] 当日 harvest 字段 total == 各 item count 之和 == 海报总株数；newUnlocks 无误标。
+- [ ] 非杂交来源（星海旅行/探索/口述进账）单独字段、单独说明，不混进当天 harvest 字段；没有伪造杂交记录。
 - [ ] `今日收获-YYYY-MM-DD.md` 有来源+逐格矩阵/汇总；必要时含用户更正说明。
 - [ ] 海报 PNG 已打开验收；若网页同步，测试回执已如实报告。

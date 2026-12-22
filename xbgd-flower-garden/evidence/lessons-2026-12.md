@@ -26,3 +26,8 @@
 ## 技能化（本次）
 - 依据 `skill-authoring` 复合技能规则：`SKILL.md` 只路由；4 篇 references 分别负责收获入库/摆法出图/出图规范/网页同步；确定性脚本放 `scripts/`，本机路径只放 `config.json`。
 - 脚本自测：`harvest_card.py` 从 rev13 生成 `今日收获-2026-12-22/00-总览-今日杂交收获.png` 15株10花色（1720×1338，已肉眼验收）；`update_inventory.py` 在临时副本上测 dry-run/实际/幂等通过。
+
+## 技能首次实战（2026-12-22 15:56）
+- 用户口述「星海旅行弄了5个红冰凌花」。红冰凌花 rev13 时13→18，总585→590，rev13→14；无新图鉴。因当天已有 `harvest20261222`（15株），按 skill 分工单列 `starSeaTravel20261222`，不混进/覆盖杂交字段；备份 rev13。
+- 同步：`build_data.py` 导入 rev14、harvests 新增 `adonis:红×5` note `星海旅行获得 · 红冰凌花`、seedId→`garden-2026-12-22-full-v4`；`app.js` v4 迁移只对没有该 note 的旧库存一次性+5，保留用户自建床/改库存/图鉴；`ui_smoke.js` 改初始590，新增 v3→v4 +5一次、刷新不重复的断言。全链路测试通过，zip重建160352B。
+- 教训补充：`update_inventory.py` 默认只写 harvest 字段，非杂交/同一天多来源要按 harvest-intake 的「非杂交来源分开记」处理；以后可扩展工具但不要塞错字段。库存 JSON 顶层 `date` 是历史建档日（不是每天更新），MD标题要用文件名/操作日期。
