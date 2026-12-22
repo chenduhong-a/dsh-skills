@@ -1,0 +1,15 @@
+{
+  "kb_dir": "C:/deepseek/game/知识库",
+  "app_dir": "C:/deepseek/game/花田工具",
+  "python": "C:/Users/ZQY/.dsh/bili-vision-venv/Scripts/python.exe",
+  "node": "C:/Users/ZQY/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "recordings_dir": "C:/Users/ZQY/AppData/Local/Packages/Microsoft.ScreenSketch_8wekyb3d8bbwe/TempState/Recordings",
+  "fonts": {
+    "bold": "C:/Windows/Fonts/msyhbd.ttc",
+    "regular": "C:/Windows/Fonts/msyh.ttc",
+    "light": "C:/Windows/Fonts/msyhl.ttc",
+    "serif_num": "C:/Windows/Fonts/georgiab.ttf",
+    "georgia": "C:/Windows/Fonts/georgia.ttf"
+  }
+}

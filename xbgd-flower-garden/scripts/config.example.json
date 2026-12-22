@@ -1,0 +1,15 @@
+{
+  "kb_dir": "<你的星布谷地知识库根目录>",
+  "app_dir": "<花田工具项目目录>",
+  "python": "<带 Pillow 的 Python>",
+  "node": "<Node.js 可执行文件>",
+  "chrome": "<Chrome 可执行文件>",
+  "recordings_dir": "<Windows 屏幕录制输出目录>",
+  "fonts": {
+    "bold": "C:/Windows/Fonts/msyhbd.ttc",
+    "regular": "C:/Windows/Fonts/msyh.ttc",
+    "light": "C:/Windows/Fonts/msyhl.ttc",
+    "serif_num": "C:/Windows/Fonts/georgiab.ttf",
+    "georgia": "C:/Windows/Fonts/georgia.ttf"
+  }
+}
