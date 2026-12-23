@@ -107,14 +107,40 @@ def main(argv=None):
     key = "harvest" + compact
     old_rev = int(j.get("revision", 0))
     old_total = sum(int(p["count"]) for p in j["plants"])
+    # 新杂交花色第一次入库时，库存 plants 里还没有对应条目：
+    # 从《花卉索引》按 species:color 精确匹配补一条 count=0 的新条目，再参与本次累加。
+    # 必须恰好匹配 1 条，避免把近义颜色或拼写错误硬塞进库存。
+    idx_path = os.path.join(os.path.dirname(os.path.dirname(inv_path)), "图鉴", "花卉索引.json")
+    new_plants = []
     items = []
     for sp, col, n in adds:
         hit = [p for p in j["plants"] if p.get("species") == sp and p.get("color") == col]
-        if len(hit) != 1:
+        if len(hit) == 0:
+            if not os.path.exists(idx_path):
+                raise SystemExit(f"库存条目缺失 {sp}:{col}，且找不到花卉索引 {idx_path}")
+            idx = json.load(open(idx_path, encoding="utf-8"))
+            found = [e for e in idx.get("flowers", []) if e.get("species") == sp and e.get("color") == col]
+            if len(found) != 1:
+                raise SystemExit(f"库存条目缺失 {sp}:{col}；花卉索引匹配 {len(found)} 条（应为1条）")
+            e = found[0]
+            item_name = str(e.get("name") or f"{e.get('speciesName', sp)}{col}") + "花苞"
+            p = {
+                "species": sp, "speciesName": e.get("speciesName", sp), "color": col,
+                "quality": e.get("quality", "common"), "count": 0, "itemName": item_name,
+                "budSuffix": True,
+                "note": f"{a.date} 首次入库：游戏内花名为「{item_name}」；此前库存0。"
+            }
+            new_plants.append(p)
+            hit = [p]
+        elif len(hit) != 1:
             raise SystemExit(f"库存条目匹配失败 {sp}:{col} -> {len(hit)} 条（先确认花卉索引/库存 JSON）")
         items.append({"species": sp, "speciesName": hit[0]["speciesName"], "color": col, "count": n})
     new_total = old_total + sum(x["count"] for x in items)
     print("旧 rev", old_rev, "总数", old_total, "→ rev", old_rev + 1, "总数", new_total)
+    for p in new_plants:
+        print(f"  [新条目] {p['speciesName']}·{p['color']}（{QM.get(p['quality'], p['quality'])}，itemName={p['itemName']}）：库存无旧条目，将从 0 起计")
+    # 新条目只在内存中补入（dry-run 不写盘），便于下面统一回显和累加
+    j["plants"].extend(new_plants)
     for it in items:
         p = [p for p in j["plants"] if p["species"] == it["species"] and p["color"] == it["color"]][0]
         print(f"  {it['speciesName']}·{it['color']} +{it['count']}  ({p['count']} → {p['count'] + it['count']})")
