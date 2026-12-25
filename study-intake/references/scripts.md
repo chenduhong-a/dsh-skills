@@ -45,4 +45,4 @@ Pillow 与 numpy 随 runtime 自带，通常不丢；**cv2 与 pypdf 是后装�
 
 只删这些：`_tools\sheet*`（缩略图墙）、`work\_tmp` 下的临时件、切分后的 PDF 分片（`part_*.pdf`）、预览图。
 
-**不要删 `照片裁切件N\`**——`课件清单.json` 的 `file` 字段指向它，删了就等于删掉重建 PDF 的能力（`build_all.py` 会直接 `FileNotFoundError`）。真缺空间就把裁切件与清单**一起**归档，不要只删一半。
+**`照片裁切件N\` 建成 PDF 验完就可以删**（2026-12-14 起）：先确认页数、书签、字节校验都过了再删。删了之后 `build_all.py` 会 `FileNotFoundError`——要重建就从 `照片原件全部\` 重裁一次（深色底还要 `fix_blue.py`）；增量追加走 `SKILL.md` §1.6b 的拼页流程。清单只留一份 `课件清单.json`，`.bak_*` 不留根目录。
