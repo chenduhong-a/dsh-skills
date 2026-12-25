@@ -117,9 +117,13 @@ PIP_HINT = "& $PY -m pip install pypdfium2 pypdf -i https://pypi.tuna.tsinghua.e
 
 def check_pdf_libs() -> None:
     """PDF 库。注意 DSH 运行时升级会重置 site-packages——装过的也可能整批消失。"""
+    # PyMuPDF 的 fitz deprecation warning 打到 stdout，会污染 --json 的纯 JSON 输出
+    import contextlib
+    import io
     for mod in ("pypdfium2", "pypdf", "fitz"):
         try:
-            __import__(mod)
+            with contextlib.redirect_stdout(io.StringIO()):
+                __import__(mod)
             add(f"py: {mod}", OK, "可导入")
         except Exception:  # noqa: BLE001
             if mod == "fitz":
